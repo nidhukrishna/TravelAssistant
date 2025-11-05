@@ -13,3 +13,5 @@ export const authMiddleware = (req, res, next) => {
     res.status(401).json({ error: "Invalid token" });
   }
 };
+
+export default authMiddleware;

@@ -57,6 +57,7 @@ export const getCityInfo = async (req, res) => {
         const simplified = {
           name: p.name,
           address: p.formatted,
+          country: p.country,
           lat: p.lat,
           lon: p.lon,
           website: p.website || null,
