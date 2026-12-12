@@ -1,5 +1,5 @@
 // src/api/eventApi.js
-import API from './axiosinstance.js';
+import API from './axiosInstance.js';
 
 export const getEventsByCity = async (cityName) => {
   try {

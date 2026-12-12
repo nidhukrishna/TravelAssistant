@@ -1,5 +1,5 @@
 // src/api/travelApi.js
-import API from './axiosinstance';
+import API from './axiosInstance';
 
 export const getPlacesByCity = async (city) => {
   try {
