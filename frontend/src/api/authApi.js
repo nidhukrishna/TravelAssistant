@@ -1,5 +1,5 @@
 // src/api/authApi.js
-import API from "./axiosinstance.js";
+import API from "./axiosInstance.js";
 
 // Register a new user
 export const registerUser = async (data) => {
