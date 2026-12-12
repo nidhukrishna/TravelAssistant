@@ -8,7 +8,7 @@ export default function Home() {
   const handleSearch = (e) => {
     e.preventDefault();
     if (city.trim()) {
-      navigate(`/info/${city.trim()}`);
+      navigate(`/city/${city.trim()}`);
     }
   };
 

@@ -5,7 +5,7 @@ export const getCityInfo = async (req, res) => {
     const city = req.params.city;
     if (!city) return res.status(400).json({ error: "City is required" });
 
-    // 1️⃣ Get city coordinates
+    // Get city coordinates
     const geoResponse = await axios.get(
       `https://api.geoapify.com/v1/geocode/search`,
       {
@@ -44,13 +44,13 @@ export const getCityInfo = async (req, res) => {
       }
     };
 
-    // 2️⃣ Get top attractions and hotels
+    //  Get top attractions and hotels
     const [attractions, hotels] = await Promise.all([
       fetchPlaces("tourism.sights"),
       fetchPlaces("accommodation.hotel"),
     ]);
 
-    // 3️⃣ Simplify the data
+    // Simplify the data
     const simplifyPlaces = (places, includeOpeningHours = true) =>
       places.map((place) => {
         const p = place.properties;

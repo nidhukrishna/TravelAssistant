@@ -49,7 +49,7 @@ export const addFavorite = async (req, res) => {
 };
 
 
-// ✅ Add search history
+// Add search history
 export const addSearchHistory = async (req, res) => {
   try {
     const user = await User.findById(req.userId);
@@ -65,7 +65,7 @@ export const addSearchHistory = async (req, res) => {
   }
 };
 
-// ✅ Get all favorites
+// Get all favorites
 export const getFavorites = async (req, res) => {
   try {
     const user = await User.findById(req.userId).select("savedPlaces");
@@ -78,7 +78,7 @@ export const getFavorites = async (req, res) => {
   }
 };
 
-// ✅ Delete a favorite by name or ID
+// Delete a favorite by name or ID
 export const deleteFavorite = async (req, res) => {
   try {
     const user = await User.findById(req.userId);

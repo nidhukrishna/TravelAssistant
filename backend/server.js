@@ -7,6 +7,7 @@ import eventRoutes from "./routes/eventRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js"
 import infoRoutes from "./routes/infoRoutes.js";
+import tripRoutes from "./routes/tripRoutes.js";
 
 
 
@@ -27,6 +28,7 @@ app.use("/api/travel", travelRoutes);
 app.use("/api/events", eventRoutes);
 app.use("/api/user", userRoutes);
 app.use("/api/info", infoRoutes);
+app.use("/api/trips", tripRoutes);
 
 
 const PORT = process.env.PORT || 8000;

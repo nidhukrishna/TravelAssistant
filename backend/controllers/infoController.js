@@ -5,7 +5,7 @@ export const getCityInfoAndWeather = async (req, res) => {
     const city = req.params.city;
     if (!city) return res.status(400).json({ error: "City name is required" });
 
-    // 1️⃣ Get coordinates from Geoapify
+    // Get coordinates from Geoapify
     const geoResponse = await axios.get(`https://api.geoapify.com/v1/geocode/search`, {
       params: {
         text: city,
@@ -20,7 +20,7 @@ export const getCityInfoAndWeather = async (req, res) => {
 
     const { lat, lon, country, formatted } = cityData;
 
-    // 2️⃣ Get weather from OpenWeatherMap
+    // 2️ Get weather from OpenWeatherMap
     const weatherResponse = await axios.get(`https://api.openweathermap.org/data/2.5/weather`, {
       params: {
         lat,
@@ -39,8 +39,8 @@ export const getCityInfoAndWeather = async (req, res) => {
       icon: `https://openweathermap.org/img/wn/${weatherData.weather[0].icon}@2x.png`,
     };
 
-    // 3️⃣ Get general info from Wikipedia
-    // 3️⃣ Get general info from Wikipedia (with User-Agent header)
+    //  Get general info from Wikipedia
+    // Get general info from Wikipedia (with User-Agent header)
     const wikiResponse = await axios.get(
        `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(city)}`,
     {
@@ -60,7 +60,7 @@ export const getCityInfoAndWeather = async (req, res) => {
       image: wikiData.thumbnail?.source || null,
     };
 
-    // ✅ Final combined response
+    //  Final combined response
     res.json({
       city: formatted || city,
       country,
